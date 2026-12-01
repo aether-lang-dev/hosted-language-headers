@@ -9,7 +9,7 @@ does not run fails.
 **Verified on Aether 0.949.0 with aeb as installed on cachyos (a dev build, 4c7c4e2d, installed 2026-11-21), 2026-11-28 (and on 0.946.0, 0.945.0, 0.944.0, 0.941.0, 0.939.0, 0.936.0, 0.935.0 and 0.933.0 before), on `cachyos` (Linux
 x86_64, Python 3.14.10, Lua 5.5.1, Perl 5.44.0, Ruby 3.4.12, Tcl 8.6.16,
 Duktape 2.7, Go from the distribution): `sh run.sh` passes all ten probes.**
-On `ae-x64` (Ubuntu 22.04 x86_64, 2026-11-28, 0.951.0, with the guest-languages tree re-pinned to `af5ed14`) hello, aebproj, hostpy, hostperl, hostduktape, hosttcl and hosttinygo pass, and hostlua passes with `AETHER_LUA_SONAME=liblua5.3.so.0` (hostruby and the cachyos-only claim above were not re-run; cachyos was off for the 0.951.0 move). On `ae-x64` (Ubuntu 22.04 x86_64, 2026-11-24, 0.941.0 and aeb v0.349) hello, aebproj, hostpy, hostperl, hostduktape, hosttcl and hosttinygo pass; hostlua and hostruby fail there for want of a runtime the bridge can load (the distribution has only Lua 5.3, and run.sh's derived libruby path does not exist), not for anything in the toolchain.
+On `ae-x64` (Ubuntu 22.04 x86_64, 2026-12-01, 0.958.0, with the guest-languages tree re-pinned to `c7d79e8`) hello, aebproj, hostpy, hostperl, hostduktape, hosttcl and hosttinygo pass, and hostlua passes with `AETHER_LUA_SONAME=liblua5.3.so.0`; hostruby fails there for want of a loadable libruby (run.sh's derived path `/usr/lib/libruby-3.0.so.3.0.2` does not exist), as before; cachyos was not used. On `ae-x64` (Ubuntu 22.04 x86_64, 2026-11-28, 0.951.0, with the guest-languages tree re-pinned to `af5ed14`) hello, aebproj, hostpy, hostperl, hostduktape, hosttcl and hosttinygo pass, and hostlua passes with `AETHER_LUA_SONAME=liblua5.3.so.0` (hostruby and the cachyos-only claim above were not re-run; cachyos was off for the 0.951.0 move). On `ae-x64` (Ubuntu 22.04 x86_64, 2026-11-24, 0.941.0 and aeb v0.349) hello, aebproj, hostpy, hostperl, hostduktape, hosttcl and hosttinygo pass; hostlua and hostruby fail there for want of a runtime the bridge can load (the distribution has only Lua 5.3, and run.sh's derived libruby path does not exist), not for anything in the toolchain.
 The probes also ran on macOS arm64 on 2026-11-20 (Aether 0.931.0, aeb from main at v0.347 plus 26
 commits, hostpy, hostlua and hostruby as `ae build` runs, since that aeb was
 before v0.349) and passed, with the bridge package taken from a local
@@ -57,8 +57,8 @@ The bridges are not in the Aether release any more: they live in
 and each probe's `aether.toml` lists it as a dependency (`ae add
 github.com/aether-lang-dev/aether-guest-languages`), imported as `import lua`
 and so on. That repository has no tagged releases, so the dependency is its
-main branch pinned by the hash of the tree installed on 2026-11-28 (commit
-`af5ed14`). When main has moved, `ae` stops
+main branch pinned by the hash of the tree installed on 2026-12-01 (commit
+`c7d79e8`). When main has moved, `ae` stops
 with "installed as another tree than aether.toml pins": run `ae add
 github.com/aether-lang-dev/aether-guest-languages` in the probe's directory to
 re-pin.

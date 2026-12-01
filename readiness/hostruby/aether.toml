@@ -13,4 +13,4 @@
 "github.com/aether-lang-dev/aether-guest-languages" = "latest"
 
 [dependency-hashes]
-"github.com/aether-lang-dev/aether-guest-languages" = "sha256-0b2d0185b6300c9e2d7080b3d8dd7a35e3343da827edc5cba273e73c83961824"
+"github.com/aether-lang-dev/aether-guest-languages" = "sha256-9316d5d6e5dbe2ad12e9a4ca0394fc8edf1f467fb490468580d67fd6e919afe6"
